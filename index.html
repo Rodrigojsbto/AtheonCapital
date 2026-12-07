@@ -407,32 +407,36 @@
                             Resultados e Transparência
                         </h2>
                     </div>
-                    <p class="text-xs text-muted font-mono mt-4 md:mt-0 max-w-md text-right" data-pt="*Métricas baseadas em contas reais operadas com estratégias quantitativas." data-en="*Metrics based on live accounts operated via quantitative models.">
-                        *Métricas baseadas em contas reais operadas com estratégias quantitativas.
+                    <p class="text-xs text-muted font-mono mt-4 md:mt-0 max-w-md text-right" data-pt="*Indicadores carregados diretamente da conta auditada no Myfxbook." data-en="*Metrics loaded directly from the audited Myfxbook account.">
+                        *Indicadores carregados diretamente da conta auditada no Myfxbook.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                     <div class="glass-card p-6 rounded-xl border border-line">
                         <span class="text-xs font-mono text-muted uppercase block" data-pt="Rentabilidade Acumulada" data-en="Cumulative Return">Rentabilidade Acumulada</span>
-                        <span class="text-3xl font-mono font-bold text-gold mt-2 block">+48.2%</span>
-                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Histórico Real Auditado" data-en="Audited Real History">Histórico Real Auditado</span>
+                        <span id="metric-gain" class="text-3xl font-mono font-bold text-gold mt-2 block">—</span>
+                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Myfxbook · conta auditada" data-en="Myfxbook · audited account">Myfxbook · conta auditada</span>
                     </div>
                     <div class="glass-card p-6 rounded-xl border border-line">
-                        <span class="text-xs font-mono text-muted uppercase block" data-pt="Drawdown Máximo" data-en="Max Drawdown">Drawdown Máximo</span>
-                        <span class="text-3xl font-mono font-bold text-red-400 mt-2 block">-8.4%</span>
-                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Controle Estatístico" data-en="Statistical Control">Controle Estatístico</span>
+                        <span class="text-xs font-mono text-muted uppercase block" data-pt="Drawdown informado" data-en="Reported Drawdown">Drawdown informado</span>
+                        <span id="metric-drawdown" class="text-3xl font-mono font-bold text-red-400 mt-2 block">—</span>
+                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Valor reportado pelo Myfxbook" data-en="Value reported by Myfxbook">Valor reportado pelo Myfxbook</span>
                     </div>
                     <div class="glass-card p-6 rounded-xl border border-line">
-                        <span class="text-xs font-mono text-muted uppercase block" data-pt="Taxa de Acerto" data-en="Win Rate">Taxa de Acerto</span>
-                        <span class="text-3xl font-mono font-bold text-white mt-2 block">64.5%</span>
-                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Amostra: 840+ Ordens" data-en="Sample: 840+ Trades">Amostra: 840+ Ordens</span>
+                        <span class="text-xs font-mono text-muted uppercase block" data-pt="Saldo da conta" data-en="Account Balance">Saldo da conta</span>
+                        <span id="metric-balance" class="text-3xl font-mono font-bold text-white mt-2 block">—</span>
+                        <span id="metric-currency" class="text-[10px] text-gray-400 font-mono mt-1 block">—</span>
                     </div>
                     <div class="glass-card p-6 rounded-xl border border-line">
                         <span class="text-xs font-mono text-muted uppercase block" data-pt="Fator de Lucro" data-en="Profit Factor">Fator de Lucro</span>
-                        <span class="text-3xl font-mono font-bold text-gold mt-2 block">1.82</span>
-                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Ganhos vs. Perdas" data-en="Wins vs. Losses">Ganhos vs. Perdas</span>
+                        <span id="metric-profit-factor" class="text-3xl font-mono font-bold text-gold mt-2 block">—</span>
+                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Conforme dados do Myfxbook" data-en="As reported by Myfxbook">Conforme dados do Myfxbook</span>
                     </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-10 text-[10px] font-mono text-muted">
+                    <span id="metrics-status" role="status" aria-live="polite">Aguardando sincronização segura com Myfxbook…</span>
+                    <span id="metrics-updated">Última atualização: —</span>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -805,6 +809,65 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+        // Indicadores públicos da conta: os segredos Myfxbook ficam somente no Cloudflare Worker.
+        const ATHEON_METRICS_ENDPOINT = 'https://api.atheoncapital.com.br/metrics';
+
+        function formatMetric(value, decimals = 2) {
+            const number = Number(value);
+            if (!Number.isFinite(number)) return '—';
+            return number.toLocaleString('pt-BR', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        async function carregarMetricasAtheon() {
+            const status = document.getElementById('metrics-status');
+            const updated = document.getElementById('metrics-updated');
+
+            try {
+                const response = await fetch(ATHEON_METRICS_ENDPOINT, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    cache: 'no-store'
+                });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+
+                const data = await response.json();
+                if (!data || data.ok !== true || !data.account) {
+                    throw new Error('Resposta de métricas inválida');
+                }
+
+                const account = data.account;
+                document.getElementById('metric-gain').textContent =
+                    (Number(account.gain) >= 0 ? '+' : '') + formatMetric(account.gain) + '%';
+                document.getElementById('metric-drawdown').textContent =
+                    formatMetric(account.drawdown) + '%';
+                document.getElementById('metric-balance').textContent =
+                    formatMetric(account.balance);
+                document.getElementById('metric-currency').textContent =
+                    account.currency || 'Moeda da conta';
+                document.getElementById('metric-profit-factor').textContent =
+                    formatMetric(account.profitFactor);
+
+                status.textContent = 'Dados sincronizados com Myfxbook';
+                const date = data.updatedAt ? new Date(data.updatedAt) : null;
+                updated.textContent = 'Última atualização: ' +
+                    (date && !Number.isNaN(date.getTime())
+                        ? date.toLocaleString('pt-BR')
+                        : 'indisponível');
+            } catch (error) {
+                // Não substitui dados por números fictícios nem apresenta cache antigo como atual.
+                status.textContent = 'Não foi possível atualizar os indicadores. Consulte a auditoria Myfxbook.';
+                updated.textContent = 'Última atualização: indisponível';
+                console.error('Atheon metrics:', error);
+            }
+        }
+
+        carregarMetricasAtheon();
+        // Atualiza a apresentação periodicamente; a coleta real é feita pelo Worker.
+        window.setInterval(carregarMetricasAtheon, 5 * 60 * 1000);
+
         lucide.createIcons();
 
         let currentLang = 'pt';
