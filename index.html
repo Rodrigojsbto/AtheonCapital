@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <meta name="description" content="Atheon Capital — Gestão quantitativa, estratégias sistemáticas em Forex e derivativos globais, contas PAMM e Copy Trading.">
     <title>ATHEON CAPITAL | Estratégia, Disciplina e Transparência</title>
     
@@ -121,6 +121,7 @@
                     <a href="#solucoes" class="text-gray-300 hover:text-gold transition-colors py-1" data-pt="Soluções" data-en="Solutions">Soluções</a>
                     <a href="#resultados" class="text-gray-300 hover:text-gold transition-colors py-1" data-pt="Resultados" data-en="Performance">Resultados</a>
                     <a href="#risco" class="text-gray-300 hover:text-gold transition-colors py-1" data-pt="Gestão de Risco" data-en="Risk Management">Gestão de Risco</a>
+                    <a href="#processo" class="text-gray-300 hover:text-gold transition-colors py-1" data-pt="Nosso Processo" data-en="Our Process">Nosso Processo</a>
                     <a href="#calculadora" class="text-gray-300 hover:text-gold transition-colors py-1" data-pt="Calculadora" data-en="Calculator">Calculadora</a>
                     <a href="#como-investir" class="text-gray-300 hover:text-gold transition-colors py-1" data-pt="Como Investir" data-en="How to Invest">Como Investir</a>
                     <a href="#faq" class="text-gray-300 hover:text-gold transition-colors py-1" data-pt="FAQ" data-en="FAQ">FAQ</a>
@@ -408,36 +409,32 @@
                             Resultados e Transparência
                         </h2>
                     </div>
-                    <p class="text-xs text-muted font-mono mt-4 md:mt-0 max-w-md text-right" data-pt="*Indicadores carregados diretamente da conta auditada no Myfxbook." data-en="*Metrics loaded directly from the audited Myfxbook account.">
-                        *Indicadores carregados diretamente da conta auditada no Myfxbook.
+                    <p class="text-xs text-muted font-mono mt-4 md:mt-0 max-w-md text-right" data-pt="*Métricas baseadas em contas reais operadas com estratégias quantitativas." data-en="*Metrics based on live accounts operated via quantitative models.">
+                        *Métricas baseadas em contas reais operadas com estratégias quantitativas.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
                     <div class="glass-card p-6 rounded-xl border border-line">
                         <span class="text-xs font-mono text-muted uppercase block" data-pt="Rentabilidade Acumulada" data-en="Cumulative Return">Rentabilidade Acumulada</span>
-                        <span id="metric-gain" class="text-3xl font-mono font-bold text-gold mt-2 block">—</span>
-                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Myfxbook · conta auditada" data-en="Myfxbook · audited account">Myfxbook · conta auditada</span>
+                        <span class="text-lg font-mono font-bold text-gold mt-2 block" data-pt="Consulte a auditoria" data-en="See audit record">Consulte a auditoria</span>
+                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Dados da conta vinculada" data-en="Linked account data">Dados da conta vinculada</span>
                     </div>
                     <div class="glass-card p-6 rounded-xl border border-line">
-                        <span class="text-xs font-mono text-muted uppercase block" data-pt="Drawdown informado" data-en="Reported Drawdown">Drawdown informado</span>
-                        <span id="metric-drawdown" class="text-3xl font-mono font-bold text-red-400 mt-2 block">—</span>
-                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Valor reportado pelo Myfxbook" data-en="Value reported by Myfxbook">Valor reportado pelo Myfxbook</span>
+                        <span class="text-xs font-mono text-muted uppercase block" data-pt="Drawdown Máximo" data-en="Max Drawdown">Drawdown Máximo</span>
+                        <span class="text-lg font-mono font-bold text-white mt-2 block" data-pt="Consulte a auditoria" data-en="See audit record">Consulte a auditoria</span>
+                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Métrica variável" data-en="Variable metric">Métrica variável</span>
                     </div>
                     <div class="glass-card p-6 rounded-xl border border-line">
-                        <span class="text-xs font-mono text-muted uppercase block" data-pt="Saldo da conta" data-en="Account Balance">Saldo da conta</span>
-                        <span id="metric-balance" class="text-3xl font-mono font-bold text-white mt-2 block">—</span>
-                        <span id="metric-currency" class="text-[10px] text-gray-400 font-mono mt-1 block">—</span>
+                        <span class="text-xs font-mono text-muted uppercase block" data-pt="Taxa de Acerto" data-en="Win Rate">Taxa de Acerto</span>
+                        <span class="text-2xl font-mono font-bold text-white mt-2 block">—</span>
+                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Disponível no relatório atualizado" data-en="Available in updated report">Disponível no relatório atualizado</span>
                     </div>
                     <div class="glass-card p-6 rounded-xl border border-line">
                         <span class="text-xs font-mono text-muted uppercase block" data-pt="Fator de Lucro" data-en="Profit Factor">Fator de Lucro</span>
-                        <span id="metric-profit-factor" class="text-3xl font-mono font-bold text-gold mt-2 block">—</span>
-                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Conforme dados do Myfxbook" data-en="As reported by Myfxbook">Conforme dados do Myfxbook</span>
+                        <span class="text-2xl font-mono font-bold text-gold mt-2 block">—</span>
+                        <span class="text-[10px] text-gray-400 font-mono mt-1 block" data-pt="Consulte dados verificados" data-en="See verified data">Consulte dados verificados</span>
                     </div>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-10 text-[10px] font-mono text-muted">
-                    <span id="metrics-status" role="status" aria-live="polite">Aguardando sincronização segura com Myfxbook…</span>
-                    <span id="metrics-updated">Última atualização: —</span>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -450,7 +447,7 @@
                                 </div>
                                 <span class="text-xs font-mono bg-line text-gold px-3 py-1 rounded">Live Sync</span>
                             </div>
-                            <p class="text-sm text-gray-400 font-light mb-6" data-pt="Conectores de auditoria independente verificando a evolução patrimonial e estatísticas operacionais em tempo real." data-en="Independent audit connectors verifying real-time account performance and execution statistics.">
+                            <p class="text-sm text-gray-400 font-light mb-6" data-pt="Consulte diretamente o histórico publicado pela plataforma de monitoramento. A disponibilidade e a atualização dos dados dependem do provedor." data-en="Consult the track record published directly by the monitoring platform. Data availability and updates depend on the provider.">
                                 Conectores de auditoria independente verificando a evolução patrimonial e estatísticas operacionais em tempo real.
                             </p>
                         </div>
@@ -466,7 +463,7 @@
                                     >
                                 </a>
                             </div>
-                            <span class="text-xs text-muted mt-5 font-light leading-relaxed" data-pt="Dados do histórico verificados de forma independente · Clique no gráfico para abrir a conta" data-en="Independently verified track record · Click the chart to open the account">
+                            <span class="text-xs text-muted mt-5 font-light leading-relaxed" data-pt="Abra a plataforma para consultar os dados, período e métricas da conta vinculada. A auditoria não elimina riscos." data-en="Open the platform to review the linked account data, period and metrics. Verification does not eliminate risk.">
                                 Dados do histórico verificados de forma independente · Clique no gráfico para abrir a conta
                             </span>
                         </div>
@@ -557,10 +554,50 @@
         </section>
 
         <!-- 6. CALCULADORA DE INVESTIMENTO -->
+        <!-- PROCESSO DE INVESTIMENTO: METODOLOGIA, TRANSPARÊNCIA E ADEQUAÇÃO -->
+        <section id="processo" class="py-24 border-b border-line/50 bg-panel/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-14">
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-gold" data-pt="05. PROCESSO E GOVERNANÇA" data-en="05. PROCESS & GOVERNANCE">05. PROCESSO E GOVERNANÇA</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3" data-pt="Capital exige estratégia. Patrimônio exige disciplina." data-en="Capital requires strategy. Wealth requires discipline.">Capital exige estratégia. Patrimônio exige disciplina.</h2>
+                    <p class="mt-5 text-gray-400 font-light leading-relaxed" data-pt="A Atheon busca estruturar decisões de trading por meio de regras, monitoramento e avaliação contínua de risco. O foco não é prometer resultados, mas tornar o processo compreensível e verificável." data-en="Atheon seeks to structure trading decisions through rules, monitoring and continuous risk assessment. The focus is not to promise returns, but to make the process understandable and verifiable.">A Atheon busca estruturar decisões de trading por meio de regras, monitoramento e avaliação contínua de risco. O foco não é prometer resultados, mas tornar o processo compreensível e verificável.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+                    <div class="glass-card rounded-xl p-7 border border-line">
+                        <i data-lucide="workflow" class="w-6 h-6 text-gold mb-5"></i>
+                        <h3 class="font-serif text-lg text-white font-bold mb-3" data-pt="Metodologia sistemática" data-en="Systematic methodology">Metodologia sistemática</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed" data-pt="Regras operacionais e critérios definidos orientam a execução. A estratégia deve ser avaliada pelo histórico completo, incluindo períodos desfavoráveis." data-en="Defined operating rules and criteria guide execution. The strategy should be assessed using its complete history, including adverse periods.">Regras operacionais e critérios definidos orientam a execução. A estratégia deve ser avaliada pelo histórico completo, incluindo períodos desfavoráveis.</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-7 border border-line">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-gold mb-5"></i>
+                        <h3 class="font-serif text-lg text-white font-bold mb-3" data-pt="Risco antes do retorno" data-en="Risk before return">Risco antes do retorno</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed" data-pt="Exposição, alavancagem, drawdown e cenários de perda devem ser considerados junto com qualquer indicador de rentabilidade. Controles reduzem riscos, mas não os eliminam." data-en="Exposure, leverage, drawdown and loss scenarios must be considered alongside any return metric. Controls may reduce risks, but cannot eliminate them.">Exposição, alavancagem, drawdown e cenários de perda devem ser considerados junto com qualquer indicador de rentabilidade. Controles reduzem riscos, mas não os eliminam.</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-7 border border-line">
+                        <i data-lucide="file-chart-line" class="w-6 h-6 text-gold mb-5"></i>
+                        <h3 class="font-serif text-lg text-white font-bold mb-3" data-pt="Evidência e acompanhamento" data-en="Evidence and monitoring">Evidência e acompanhamento</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed" data-pt="O investidor deve poder consultar a origem dos dados, o período analisado, os custos e as métricas relevantes, sem depender apenas de material promocional." data-en="Investors should be able to review data sources, the period analyzed, costs and relevant metrics, rather than relying only on promotional material.">O investidor deve poder consultar a origem dos dados, o período analisado, os custos e as métricas relevantes, sem depender apenas de material promocional.</p>
+                    </div>
+                </div>
+                <div class="border border-gold/25 rounded-xl p-7 sm:p-9 bg-black/20">
+                    <div class="flex items-center gap-3 mb-5"><i data-lucide="clipboard-check" class="w-5 h-5 text-gold"></i><h3 class="font-serif text-xl font-bold text-white" data-pt="O que avaliar antes de investir" data-en="What to assess before investing">O que avaliar antes de investir</h3></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 text-sm text-gray-300">
+                        <div class="flex gap-3"><span class="text-gold">01</span><span data-pt="Histórico completo e período de observação" data-en="Complete track record and observation period">Histórico completo e período de observação</span></div>
+                        <div class="flex gap-3"><span class="text-gold">02</span><span data-pt="Drawdown de saldo e de equity" data-en="Balance and equity drawdown">Drawdown de saldo e de equity</span></div>
+                        <div class="flex gap-3"><span class="text-gold">03</span><span data-pt="Alavancagem, exposição e tamanho das posições" data-en="Leverage, exposure and position sizing">Alavancagem, exposição e tamanho das posições</span></div>
+                        <div class="flex gap-3"><span class="text-gold">04</span><span data-pt="Custos, taxas, spreads e slippage" data-en="Costs, fees, spreads and slippage">Custos, taxas, spreads e slippage</span></div>
+                        <div class="flex gap-3"><span class="text-gold">05</span><span data-pt="Regras de saque, liquidez e interrupção" data-en="Withdrawal, liquidity and termination rules">Regras de saque, liquidez e interrupção</span></div>
+                        <div class="flex gap-3"><span class="text-gold">06</span><span data-pt="Compatibilidade com objetivos e tolerância a perdas" data-en="Fit with objectives and loss tolerance">Compatibilidade com objetivos e tolerância a perdas</span></div>
+                    </div>
+                </div>
+                <p class="mt-8 text-xs text-gray-500 leading-relaxed" data-pt="A adequação de qualquer solução depende do perfil, da situação financeira e da tolerância a risco de cada pessoa. Não utilize recursos essenciais, reserva de emergência ou dinheiro necessário no curto prazo para exposição a mercados alavancados." data-en="Suitability depends on each person's profile, financial situation and risk tolerance. Do not use essential funds, emergency savings or money needed in the short term for leveraged market exposure.">A adequação de qualquer solução depende do perfil, da situação financeira e da tolerância a risco de cada pessoa. Não utilize recursos essenciais, reserva de emergência ou dinheiro necessário no curto prazo para exposição a mercados alavancados.</p>
+            </div>
+        </section>
+
         <section id="calculadora" class="py-24 border-b border-line/50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-gold" data-pt="05. SIMULAÇÃO MATEMÁTICA" data-en="05. MATHEMATICAL SIMULATION">05. SIMULAÇÃO MATEMÁTICA</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-gold" data-pt="06. SIMULAÇÃO MATEMÁTICA" data-en="05. MATHEMATICAL SIMULATION">06. SIMULAÇÃO MATEMÁTICA</span>
                     <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3" data-pt="Calculadora de Investimento" data-en="Investment Calculator">
                         Calculadora de Investimento
                     </h2>
@@ -688,7 +725,7 @@
         <section id="faq" class="py-24 border-b border-line/50">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-gold" data-pt="07. ESCLARECIMENTOS" data-en="07. FREQUENTLY ASKED QUESTIONS">07. ESCLARECIMENTOS</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-gold" data-pt="08. ESCLARECIMENTOS" data-en="07. FREQUENTLY ASKED QUESTIONS">08. ESCLARECIMENTOS</span>
                     <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3" data-pt="Perguntas Frequentes" data-en="Frequently Asked Questions">
                         Perguntas Frequentes
                     </h2>
@@ -705,7 +742,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     <div class="lg:col-span-5 space-y-6">
-                        <span class="text-xs font-mono uppercase tracking-[0.2em] text-gold" data-pt="08. ATENDIMENTO" data-en="08. CONTACT">08. ATENDIMENTO</span>
+                        <span class="text-xs font-mono uppercase tracking-[0.2em] text-gold" data-pt="09. ATENDIMENTO" data-en="08. CONTACT">09. ATENDIMENTO</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white" data-pt="Fale com a Atheon Capital" data-en="Connect with Atheon Capital">
                             Fale com a Atheon Capital
                         </h2>
@@ -776,6 +813,11 @@
     </main>
 
     <!-- FOOTER -->
+    <section class="py-10 border-t border-line bg-[#060709]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-xs text-gray-500 leading-relaxed" data-pt="Aviso de risco: operações em Forex, CFDs, ouro e outros derivativos podem envolver alavancagem e resultar em perdas substanciais, inclusive superiores ao valor inicialmente esperado, conforme o instrumento e a estrutura utilizada. Rentabilidade passada não garante resultados futuros. Nenhuma informação neste site constitui promessa de retorno, garantia de capital ou recomendação individual. A disponibilização de serviços e ofertas depende da estrutura contratual e das autorizações regulatórias aplicáveis." data-en="Risk disclosure: trading Forex, CFDs, gold and other derivatives may involve leverage and result in substantial losses, including losses beyond the amount initially expected depending on the instrument and structure. Past performance does not guarantee future results. Nothing on this website is a promise of returns, capital guarantee or individual recommendation. Service availability and offers are subject to applicable contractual structures and regulatory authorizations.">Aviso de risco: operações em Forex, CFDs, ouro e outros derivativos podem envolver alavancagem e resultar em perdas substanciais, inclusive superiores ao valor inicialmente esperado, conforme o instrumento e a estrutura utilizada. Rentabilidade passada não garante resultados futuros. Nenhuma informação neste site constitui promessa de retorno, garantia de capital ou recomendação individual. A disponibilização de serviços e ofertas depende da estrutura contratual e das autorizações regulatórias aplicáveis.</p>
+        </div>
+    </section>
     <footer class="bg-obsidian border-t border-line/80 py-16 text-gray-400 font-light">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-line pb-8">
@@ -810,65 +852,6 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        // Indicadores públicos da conta: os segredos Myfxbook ficam somente no Cloudflare Worker.
-        const ATHEON_METRICS_ENDPOINT = 'https://api.atheoncapital.com.br/metrics';
-
-        function formatMetric(value, decimals = 2) {
-            const number = Number(value);
-            if (!Number.isFinite(number)) return '—';
-            return number.toLocaleString('pt-BR', {
-                minimumFractionDigits: decimals,
-                maximumFractionDigits: decimals
-            });
-        }
-
-        async function carregarMetricasAtheon() {
-            const status = document.getElementById('metrics-status');
-            const updated = document.getElementById('metrics-updated');
-
-            try {
-                const response = await fetch(ATHEON_METRICS_ENDPOINT, {
-                    method: 'GET',
-                    headers: { 'Accept': 'application/json' },
-                    cache: 'no-store'
-                });
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-
-                const data = await response.json();
-                if (!data || data.ok !== true || !data.account) {
-                    throw new Error('Resposta de métricas inválida');
-                }
-
-                const account = data.account;
-                document.getElementById('metric-gain').textContent =
-                    (Number(account.gain) >= 0 ? '+' : '') + formatMetric(account.gain) + '%';
-                document.getElementById('metric-drawdown').textContent =
-                    formatMetric(account.drawdown) + '%';
-                document.getElementById('metric-balance').textContent =
-                    formatMetric(account.balance);
-                document.getElementById('metric-currency').textContent =
-                    account.currency || 'Moeda da conta';
-                document.getElementById('metric-profit-factor').textContent =
-                    formatMetric(account.profitFactor);
-
-                status.textContent = 'Dados sincronizados com Myfxbook';
-                const date = data.updatedAt ? new Date(data.updatedAt) : null;
-                updated.textContent = 'Última atualização: ' +
-                    (date && !Number.isNaN(date.getTime())
-                        ? date.toLocaleString('pt-BR')
-                        : 'indisponível');
-            } catch (error) {
-                // Não substitui dados por números fictícios nem apresenta cache antigo como atual.
-                status.textContent = 'Não foi possível atualizar os indicadores. Consulte a auditoria Myfxbook.';
-                updated.textContent = 'Última atualização: indisponível';
-                console.error('Atheon metrics:', error);
-            }
-        }
-
-        carregarMetricasAtheon();
-        // Atualiza a apresentação periodicamente; a coleta real é feita pelo Worker.
-        window.setInterval(carregarMetricasAtheon, 5 * 60 * 1000);
-
         lucide.createIcons();
 
         let currentLang = 'pt';
